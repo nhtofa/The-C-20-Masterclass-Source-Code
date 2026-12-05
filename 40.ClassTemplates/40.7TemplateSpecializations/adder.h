@@ -1,4 +1,8 @@
+#include <algorithm>
+#include <cstddef>
 #include <iostream>
+#include <stdexcept>
+#include <string_view>
 #include <cstring>
 
 // Regular class template
@@ -28,14 +32,18 @@ class Adder <char*>
 public:
 	Adder(){
     }
-	char* add(char* a, char* b);
+    template <std::size_t N>
+    char* add(char (&destination)[N], std::string_view suffix)
+    {
+        auto end = std::find(destination, destination + N, '\0');
+        auto available = static_cast<std::size_t>(destination + N - end);
+        if (suffix.size() >= available) {
+            throw std::length_error("Destination is too small for the concatenated string");
+        }
+        if (!suffix.empty()) {
+            std::memmove(end, suffix.data(), suffix.size());
+        }
+        end[suffix.size()] = '\0';
+        return destination;
+    }
 };
-
- //template <> //  <= this is not needed if defined outside of class
-inline 
-char* Adder<char*>::add(char* a, char* b)
-{
-	return strcat(a,b);
-}
-
-

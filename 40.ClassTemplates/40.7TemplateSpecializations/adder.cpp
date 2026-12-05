@@ -1,8 +1,3 @@
- /*
- #include "adder.h"
- //template <> //  <= this is not needed if defined outside of class
-char* Adder<char*>::add(char* a, char* b)
-{
-	return strcat(a,b);
-}
-*/
+#include "adder.h"
+
+// The member template is defined in the header so callers can deduce the array size.
